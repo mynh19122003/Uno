@@ -1,0 +1,166 @@
+/**
+ * Card Component Styles
+ */
+
+.uno-card {
+  position: relative;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  border: 3px solid white;
+  overflow: hidden;
+}
+
+/* Card sizes */
+.uno-card.small {
+  width: 50px;
+  height: 75px;
+  font-size: 14px;
+}
+
+.uno-card.medium {
+  width: 70px;
+  height: 105px;
+  font-size: 18px;
+}
+
+.uno-card.large {
+  width: 90px;
+  height: 135px;
+  font-size: 24px;
+}
+
+/* Color styles */
+.uno-card.red {
+  background: linear-gradient(145deg, #ff4444, #cc0000);
+}
+
+.uno-card.blue {
+  background: linear-gradient(145deg, #4444ff, #0000cc);
+}
+
+.uno-card.green {
+  background: linear-gradient(145deg, #44cc44, #008800);
+}
+
+.uno-card.yellow {
+  background: linear-gradient(145deg, #ffdd44, #ccaa00);
+}
+
+.uno-card.wild {
+  background: linear-gradient(145deg, #333333, #111111);
+}
+
+/* Card content */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  padding: 8px;
+  color: white;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.uno-card.yellow .card-content {
+  color: #333;
+  text-shadow: none;
+}
+
+.card-value-top {
+  align-self: flex-start;
+  font-size: 0.7em;
+}
+
+.card-value-center {
+  font-size: 1.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 2em;
+  height: 2em;
+}
+
+.card-value-bottom {
+  align-self: flex-end;
+  font-size: 0.7em;
+  transform: rotate(180deg);
+}
+
+/* Playable state */
+.uno-card.playable {
+  cursor: pointer;
+}
+
+.uno-card.playable:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Selected state */
+.uno-card.selected {
+  transform: translateY(-20px);
+  box-shadow: 0 16px 30px rgba(255, 215, 0, 0.6);
+  border-color: gold;
+}
+
+/* Card back styles */
+.card-back {
+  background: linear-gradient(145deg, #222, #000);
+}
+
+.card-back-design {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80%;
+  height: 80%;
+  background: linear-gradient(145deg, #c41e3a, #8b0000);
+  border-radius: 8px;
+  border: 2px solid white;
+}
+
+.uno-logo {
+  color: #ffd700;
+  font-weight: bold;
+  font-size: 1.2em;
+  font-style: italic;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Wild card special styling */
+.wild-colors {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.5em;
+  height: 2.5em;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0.8;
+}
+
+.wild-quarter.red { background: #ff4444; }
+.wild-quarter.blue { background: #4444ff; }
+.wild-quarter.green { background: #44cc44; }
+.wild-quarter.yellow { background: #ffdd44; }
+
+/* Action card special styles */
+.uno-card.action .card-value-center {
+  font-size: 1.4em;
+}

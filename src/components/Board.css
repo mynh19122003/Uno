@@ -1,0 +1,309 @@
+/**
+ * Board Component Styles
+ */
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* Game Status Bar */
+.game-status {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 15px 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-item .label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+.status-item .value {
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.color-indicator {
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.color-indicator.red { background: #ff4444; color: white; }
+.color-indicator.blue { background: #4444ff; color: white; }
+.color-indicator.green { background: #44cc44; color: white; }
+.color-indicator.yellow { background: #ffdd44; color: #333; }
+
+/* Opponents Area */
+.opponents-area {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.opponent-hand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.opponent-hand.active {
+  border-color: #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.opponent-cards {
+  display: flex;
+  gap: -30px;
+}
+
+.opponent-cards .uno-card {
+  margin-left: -25px;
+}
+
+.opponent-cards .uno-card:first-child {
+  margin-left: 0;
+}
+
+.player-label {
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.turn-indicator,
+.your-turn {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.card-count {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+}
+
+/* Center Area */
+.center-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  padding: 30px;
+}
+
+.draw-pile,
+.discard-pile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pile-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+.click-hint {
+  color: #ffd700;
+  font-size: 12px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.draw-pile .uno-card {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.draw-pile .uno-card:hover {
+  transform: scale(1.05);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.pass-btn {
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(145deg, #ff6b6b, #ee5a5a);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.pass-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+}
+
+/* Player Area */
+.player-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+}
+
+.player-hand {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.empty-hand {
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+}
+
+/* Color Picker Modal */
+.color-picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.color-picker-modal {
+  background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.color-picker-modal h3 {
+  color: white;
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+.color-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.color-option {
+  padding: 20px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.color-option.red { background: linear-gradient(145deg, #ff4444, #cc0000); }
+.color-option.blue { background: linear-gradient(145deg, #4444ff, #0000cc); }
+.color-option.green { background: linear-gradient(145deg, #44cc44, #008800); }
+.color-option.yellow { background: linear-gradient(145deg, #ffdd44, #ccaa00); color: #333; }
+
+.color-option:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.cancel-btn {
+  padding: 10px 30px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Game Over Screen */
+.game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+}
+
+.game-over h1 {
+  font-size: 48px;
+  color: #ffd700;
+  margin-bottom: 20px;
+  animation: bounce 0.5s ease infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+.game-over h2 {
+  font-size: 32px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.game-over p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+}
